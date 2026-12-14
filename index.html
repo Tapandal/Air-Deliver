@@ -7,8 +7,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Sky Dive: jetpack over the city</title>
   <meta name="claude:search" content="A 3D browser game where a pilot flies a twin-turbine jetpack over a city, flying through rings for points over a realistic daytime city. A relaxed third-person jetpack flight sim." />
-  <script type="module" crossorigin src="./index-CcckiofA.js"></script>
-  <link rel="stylesheet" crossorigin href="./index-CyxBGeDi.css">
+  <script type="module" crossorigin src="./index-DwqeR5CX.js"></script>
+  <link rel="stylesheet" crossorigin href="./index-Dj2v7ncC.css">
 </head>
 <body>
   <canvas id="game"></canvas>
@@ -17,6 +17,7 @@
     <div id="tl">
       <div id="score">0</div>
       <div id="best">BEST 0</div>
+      <div id="earned"></div>
       <div id="combo"></div>
     </div>
     <div id="tr">
@@ -46,6 +47,7 @@
       <h1>OUT OF FUEL</h1>
       <p class="sub">You landed. Run over.</p>
       <div class="go-score">Score <b id="go-score">0</b> · Best <b id="go-best">0</b></div>
+      <div class="go-score">Earned <b id="go-earned">0</b></div>
       <div class="row"><button id="restart">FLY AGAIN</button></div>
       <p class="touch-tip">Phone controls: left stick flies (push up) and turns, drag on the right side to look, UP / DOWN / BOOST buttons, HOVER holds still, JETS cuts the engines to drop onto a roof, DROP releases a delivery parcel. Landscape works best.</p>
       <p class="tip">Press Enter or R to restart. Tip: fly through rings to refuel, and press X to hold still in the air.</p>
@@ -95,7 +97,7 @@
         <div><kbd>K</kbd> jets off: drop onto a roof to rest &amp; refuel (or hold <kbd>C</kbd>)</div><div><kbd>M</kbd> mute jets · <kbd>N</kbd> next radio station</div><div><kbd>E</kbd> drop the parcel (delivery missions)</div><div><kbd>Esc</kbd> pause (radio &amp; settings)</div>
       </div>
       <p class="touch-tip">Phone controls: left stick flies (push up) and turns, drag on the right side to look, UP / DOWN / BOOST buttons, HOVER holds still, JETS cuts the engines to drop onto a roof, DROP releases a delivery parcel. Landscape works best.</p>
-      <p class="tip">Fly over the city and through the rings for points. Each ring course leads to a different part of the city (the arrow points to the next ring); chain them for streak points. Green bonus rings are scattered all over the city. Deliveries: fly up to a blue parcel drone to take its parcel, follow the orange dot on the round map to the address, and press E (or DROP) to release the parcel from the air onto the drop zone. The closer it lands, the more points. Rings refill your fuel, and so does resting on a rooftop. Area and building names show at the top while you fly over a real city. Zip close past birds and drones for near-miss points, but don't hit them. If fuel runs out you fall and land, and the run is over.</p>
+      <p class="tip">Fly over the city and through the rings for points. Each ring course leads to a different part of the city (the arrow points to the next ring); chain them for streak points. Green bonus rings are scattered all over the city. Deliveries: fly up to a parcel drone (blue) or food drone (red) to take the order and its fee in local money, follow the orange dot on the round map to the address, and press E (or DROP) to release the parcel from the air onto the drop zone. The closer it lands, the more points. Rings refill your fuel, and so does resting on a rooftop. Area and building names show at the top while you fly over a real city. Zip close past birds and drones for near-miss points, but don't hit them. If fuel runs out you fall and land, and the run is over.</p>
     </div>
   </div>
   <script src="./config.js"></script>
