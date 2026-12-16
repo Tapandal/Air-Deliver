@@ -7,8 +7,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Sky Dive: jetpack over the city</title>
   <meta name="claude:search" content="A 3D browser game where a pilot flies a twin-turbine jetpack over a city, flying through rings for points over a realistic daytime city. A relaxed third-person jetpack flight sim." />
-  <script type="module" crossorigin src="./index-DwqeR5CX.js"></script>
-  <link rel="stylesheet" crossorigin href="./index-Dj2v7ncC.css">
+  <script type="module" crossorigin src="./index-DC9gATKj.js"></script>
+  <link rel="stylesheet" crossorigin href="./index-B6116-8J.css">
 </head>
 <body>
   <canvas id="game"></canvas>
@@ -23,22 +23,27 @@
     <div id="tr">
       <div id="city"></div>
       <div id="clock"></div>
+      <div id="weather-chip"></div>
+      <div id="orders-chip"></div>
       <div id="now-playing"></div>
     </div>
     <div id="place"><span id="place-area"></span><span id="place-bldg"></span></div>
     <div id="ring-pointer"><div class="arrow">▲</div><div id="ring-dist"></div></div>
     <div id="feed"></div>
     <div id="mission"></div>
+    <div id="rules"></div>
+    <div id="swap" class="hidden"><div id="swap-fill"></div></div>
     <canvas id="minimap"></canvas>
     <div id="bl">
       <div class="label">FUEL <span id="fuel-state"></span></div>
       <div id="fuel"><div id="fuel-fill"></div></div>
       <div id="stats"><span id="speed">0</span> km/h · <span id="alt">0</span> m AGL</div>
+      <div id="gauges">BATTERY HEAT <span id="heat-state"></span><div id="heat"><div id="heat-fill"></div></div><div id="cargo-line"></div></div>
     </div>
     <div id="hint">H: controls · Esc/P: pause</div>
     <div id="attrib"></div>
     <div id="help" class="hidden">
-      <b>Fly</b> W forward (towards where you look) · Mouse or Arrow keys look and steer · Space up · C or Ctrl down · A/D sideways · S brake · Shift boost · B booster mode · X hover lock · hold C over a roof to land and refuel · E drop parcel · M mute jets · N next radio station · Esc radio &amp; settings
+      <b>Fly</b> W forward (towards where you look) · Mouse or Arrow keys look and steer · Space up · C or Ctrl down · A/D sideways · S brake · Shift boost · B booster mode · X hover lock · hold C over a roof to land and refuel · E drop parcel · Q roll · F/V flips · O photo · M mute jets · N next radio station · Esc radio &amp; settings
     </div>
   </div>
 
@@ -49,7 +54,7 @@
       <div class="go-score">Score <b id="go-score">0</b> · Best <b id="go-best">0</b></div>
       <div class="go-score">Earned <b id="go-earned">0</b></div>
       <div class="row"><button id="restart">FLY AGAIN</button></div>
-      <p class="touch-tip">Phone controls: left stick flies (push up) and turns, drag on the right side to look, UP / DOWN / BOOST buttons, HOVER holds still, JETS cuts the engines to drop onto a roof, DROP releases a delivery parcel. Landscape works best.</p>
+      <p class="touch-tip">Phone controls: left stick flies (push up) and turns, drag on the right side to look, UP / DOWN / BOOST buttons, HOVER holds still, JETS cuts the engines to drop onto a roof, DROP releases a delivery parcel. Quick swipe on the right side: sideways = barrel roll, up = front flip, down = back flip. Landscape works best.</p>
       <p class="tip">Press Enter or R to restart. Tip: fly through rings to refuel, and press X to hold still in the air.</p>
     </div>
   </div>
@@ -78,6 +83,20 @@
         <button id="play">FLY</button>
         <button id="practice" class="ghost">Practice city (no key)</button>
       </div>
+      <p id="profile-line"></p>
+      <div id="settings">
+        <label><input type="checkbox" id="set-realsky" checked /> Real local time (sky)</label>
+        <label><input type="checkbox" id="set-weather" checked /> Live weather &amp; wind</label>
+        <label><input type="checkbox" id="set-ringfuel" /> Rings refill battery</label>
+        <label><input type="checkbox" id="set-intro" checked /> Cinematic start</label>
+        <label><input type="checkbox" id="set-traffic" checked /> Air traffic &amp; rules</label>
+      </div>
+      <div id="home-box">
+        <div class="radio-head">YOUR STREET <small>(optional · searched on OpenStreetMap, saved only on this device)</small></div>
+        <div class="radio-row"><input id="home-input" placeholder="Type your address in this city" autocomplete="street-address" /><button id="home-find" class="ghost small">Find</button><button id="home-clear" class="ghost small">Clear</button></div>
+        <div id="home-status"></div>
+      </div>
+      <button id="photo-btn" class="ghost small" style="margin-top:12px" disabled>📷 PHOTO MODE (O)</button>
       <div id="radio-box">
         <div class="radio-head">LIVE RADIO <small id="radio-status"></small></div>
         <select id="radio-select"><option value="">Loading stations…</option></select>
@@ -94,10 +113,10 @@
         <div><kbd>Space</kbd> go up</div><div><kbd>C</kbd>/<kbd>Ctrl</kbd> go down</div>
         <div><kbd>Shift</kbd> boost</div><div><kbd>A</kbd>/<kbd>D</kbd> sideways · <kbd>S</kbd> brake</div>
         <div><kbd>X</kbd> hover lock (hold still)</div><div><kbd>B</kbd> booster mode (W = full speed)</div>
-        <div><kbd>K</kbd> jets off: drop onto a roof to rest &amp; refuel (or hold <kbd>C</kbd>)</div><div><kbd>M</kbd> mute jets · <kbd>N</kbd> next radio station</div><div><kbd>E</kbd> drop the parcel (delivery missions)</div><div><kbd>Esc</kbd> pause (radio &amp; settings)</div>
+        <div><kbd>K</kbd> jets off: drop onto a roof to rest &amp; refuel (or hold <kbd>C</kbd>)</div><div><kbd>M</kbd> mute jets · <kbd>N</kbd> next radio station</div><div><kbd>E</kbd> drop the parcel (delivery missions)</div><div><kbd>Q</kbd> barrel roll · <kbd>F</kbd> front flip · <kbd>V</kbd> back flip</div><div><kbd>O</kbd> photo mode</div><div><kbd>Esc</kbd> pause (radio &amp; settings)</div>
       </div>
-      <p class="touch-tip">Phone controls: left stick flies (push up) and turns, drag on the right side to look, UP / DOWN / BOOST buttons, HOVER holds still, JETS cuts the engines to drop onto a roof, DROP releases a delivery parcel. Landscape works best.</p>
-      <p class="tip">Fly over the city and through the rings for points. Each ring course leads to a different part of the city (the arrow points to the next ring); chain them for streak points. Green bonus rings are scattered all over the city. Deliveries: fly up to a parcel drone (blue) or food drone (red) to take the order and its fee in local money, follow the orange dot on the round map to the address, and press E (or DROP) to release the parcel from the air onto the drop zone. The closer it lands, the more points. Rings refill your fuel, and so does resting on a rooftop. Area and building names show at the top while you fly over a real city. Zip close past birds and drones for near-miss points, but don't hit them. If fuel runs out you fall and land, and the run is over.</p>
+      <p class="touch-tip">Phone controls: left stick flies (push up) and turns, drag on the right side to look, UP / DOWN / BOOST buttons, HOVER holds still, JETS cuts the engines to drop onto a roof, DROP releases a delivery parcel. Quick swipe on the right side: sideways = barrel roll, up = front flip, down = back flip. Landscape works best.</p>
+      <p class="tip">Fly over the city and through the rings for points. Each ring course leads to a different part of the city (the arrow points to the next ring); chain them for streak points. Green bonus rings are scattered all over the city. Deliveries: fly up to a parcel drone (blue) or food drone (red) to take the order and its fee in local money, follow the orange dot on the round map to the address, and press E (or DROP) to release the parcel from the air onto the drop zone. The closer it lands, the more points. Rings refill your fuel, and so does resting on a rooftop. Area and building names show at the top while you fly over a real city. Recharge by hovering low over a rooftop battery swap pad (cyan beam), or at the Sky Hub, the floating platform where you spend earnings on upgrades, outfits and bag styles. Keep a cake level, rush medicine before the timer runs out, and stay out of the red no-fly domes. Zip close past birds and drones for near-miss points, but don't hit them. If fuel runs out you fall and land, and the run is over.</p>
     </div>
   </div>
   <script src="./config.js"></script>
