@@ -7,8 +7,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Sky Dive: jetpack over the city</title>
   <meta name="claude:search" content="A 3D browser game where a pilot flies a twin-turbine jetpack over a city, flying through rings for points over a realistic daytime city. A relaxed third-person jetpack flight sim." />
-  <script type="module" crossorigin src="./index-CGNpU5Op.js"></script>
-  <link rel="stylesheet" crossorigin href="./index-B_2yM6Ph.css">
+  <script type="module" crossorigin src="./index-ko_bt5Wq.js"></script>
+  <link rel="stylesheet" crossorigin href="./index-rndqXtRV.css">
 </head>
 <body>
   <canvas id="game"></canvas>
@@ -51,7 +51,7 @@
     <div id="hint">H: controls · Esc/P: pause</div>
     <div id="attrib"></div>
     <div id="help" class="hidden">
-      <b>Fly</b> W forward (towards where you look) · Mouse or Arrow keys look and steer · Space up · C or Ctrl down · A/D sideways · S brake · Shift boost · B booster mode · X hover lock · hold C over a roof to land and refuel · E drop parcel · Q roll · F/V flips · O photo · T cockpit view · J courier book · M mute jets · N next radio station · Esc radio &amp; settings
+      <b>Fly</b> W forward (towards where you look) · Mouse or Arrow keys look and steer · Space up · C or Ctrl down · A/D sideways · S brake · Shift boost · B booster mode · X hover lock · hold C over a roof to land and refuel · E drop parcel · on the ground: W/A/S/D walk, Shift run, Space take off · O photo · T cockpit view · J courier book · G jobs board · M mute jets · N next radio station · Esc radio &amp; settings
     </div>
   </div>
 
@@ -62,7 +62,7 @@
       <div class="go-score">Score <b id="go-score">0</b> · Best <b id="go-best">0</b></div>
       <div class="go-score">Earned <b id="go-earned">0</b></div>
       <div class="row"><button id="restart">FLY AGAIN</button></div>
-      <p class="touch-tip">Phone controls: left stick flies (push up) and turns, drag on the right side to look, UP / DOWN / BOOST buttons, HOVER holds still, JETS cuts the engines to drop onto a roof, DROP releases a delivery parcel. Quick swipe on the right side: sideways = barrel roll, up = front flip, down = back flip. Landscape works best.</p>
+      <p class="touch-tip">Phone controls: left stick flies (push up) and turns, drag on the right side to look, UP / DOWN / BOOST buttons, HOVER holds still, JETS cuts the engines to drop onto a roof, DROP releases a delivery parcel. After landing on a roof, the stick walks and UP takes off. JOBS opens the jobs board, 📷 opens photo mode. Landscape works best.</p>
       <p class="tip">Press Enter or R to restart. Tip: fly through rings to refuel, and press X to hold still in the air.</p>
     </div>
   </div>
@@ -121,9 +121,9 @@
         <div><kbd>Space</kbd> go up</div><div><kbd>C</kbd>/<kbd>Ctrl</kbd> go down</div>
         <div><kbd>Shift</kbd> boost</div><div><kbd>A</kbd>/<kbd>D</kbd> sideways · <kbd>S</kbd> brake</div>
         <div><kbd>X</kbd> hover lock (hold still)</div><div><kbd>B</kbd> booster mode (W = full speed)</div>
-        <div><kbd>K</kbd> jets off: drop onto a roof to rest &amp; refuel (or hold <kbd>C</kbd>)</div><div><kbd>M</kbd> mute jets · <kbd>N</kbd> next radio station</div><div><kbd>E</kbd> drop the parcel (delivery missions)</div><div><kbd>Q</kbd> barrel roll · <kbd>F</kbd> front flip · <kbd>V</kbd> back flip</div><div><kbd>O</kbd> photo mode · <kbd>T</kbd> cockpit view</div><div><kbd>J</kbd> courier book (daily challenge, badges, album)</div><div><kbd>Esc</kbd> pause (radio &amp; settings)</div>
+        <div><kbd>K</kbd> jets off: drop onto a roof to rest &amp; refuel (or hold <kbd>C</kbd>)</div><div><kbd>M</kbd> mute jets · <kbd>N</kbd> next radio station</div><div><kbd>E</kbd> drop the parcel (delivery missions)</div><div>On the ground: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk · <kbd>Shift</kbd> run · <kbd>Space</kbd> take off</div><div><kbd>O</kbd> photo mode (photo jobs) · <kbd>T</kbd> cockpit view</div><div><kbd>G</kbd> jobs board</div><div><kbd>J</kbd> courier book (daily challenge, badges, album)</div><div><kbd>Esc</kbd> pause (radio &amp; settings)</div>
       </div>
-      <p class="touch-tip">Phone controls: left stick flies (push up) and turns, drag on the right side to look, UP / DOWN / BOOST buttons, HOVER holds still, JETS cuts the engines to drop onto a roof, DROP releases a delivery parcel. Quick swipe on the right side: sideways = barrel roll, up = front flip, down = back flip. Landscape works best.</p>
+      <p class="touch-tip">Phone controls: left stick flies (push up) and turns, drag on the right side to look, UP / DOWN / BOOST buttons, HOVER holds still, JETS cuts the engines to drop onto a roof, DROP releases a delivery parcel. After landing on a roof, the stick walks and UP takes off. JOBS opens the jobs board, 📷 opens photo mode. Landscape works best.</p>
       <p class="tip">Fly over the city and through the rings for points. Each ring course leads to a different part of the city (the arrow points to the next ring); chain them for streak points. Green bonus rings are scattered all over the city. Deliveries: fly up to a parcel drone (blue) or food drone (red) to take the order and its fee in local money, follow the orange dot on the round map to the address, and press E (or DROP) to release the parcel from the air onto the drop zone. The closer it lands, the more points. Rings refill your fuel, and so does resting on a rooftop. Area and building names show at the top while you fly over a real city. Recharge by hovering low over a rooftop battery swap pad (cyan beam), or at the Sky Hub, the floating platform where you spend earnings on upgrades, outfits and bag styles. Keep a cake level, rush medicine before the timer runs out, and stay out of the red no-fly domes. Zip close past birds and drones for near-miss points, but don't hit them. If fuel runs out you fall and land, and the run is over.</p>
     </div>
   </div>
