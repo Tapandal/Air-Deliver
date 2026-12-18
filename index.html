@@ -7,13 +7,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Sky Dive: jetpack over the city</title>
   <meta name="claude:search" content="A 3D browser game where a pilot flies a twin-turbine jetpack over a city, flying through rings for points over a realistic daytime city. A relaxed third-person jetpack flight sim." />
-  <script type="module" crossorigin src="./index-BHHBe3cn.js"></script>
-  <link rel="stylesheet" crossorigin href="./index-Cieljm87.css">
+  <script type="module" crossorigin src="./index-DpOZ3rrY.js"></script>
+  <link rel="stylesheet" crossorigin href="./index-CQoA0eX_.css">
 </head>
 <body>
   <canvas id="game"></canvas>
 
   <div id="hud" class="hidden">
+    <div id="fun-bar"><button id="fb-paint" class="ghost small">🎨 PAINT SKY (hold Y)</button><button id="fb-share" class="ghost small">📤 SHARE ART (U)</button><button id="fb-keep" class="ghost small">🎁 COLLECTIBLES</button></div>
     <div id="tl">
       <div id="score">0</div>
       <div id="best">BEST 0</div>
@@ -96,11 +97,11 @@
         <label><input type="checkbox" id="set-realsky" checked /> Sun follows local time (daylight only)</label>
         <label><input type="checkbox" id="set-weather" checked /> Live weather &amp; wind</label>
         <label><input type="checkbox" id="set-intro" checked /> Cinematic start</label>
-        <label><input type="checkbox" id="set-traffic" checked /> Air traffic &amp; rules</label>
+        <label><input type="checkbox" id="set-traffic" checked /> Live air traffic (real planes) &amp; rules</label>
       </div>
       <div id="home-box">
         <div class="radio-head">YOUR STREET <small>(optional · searched on OpenStreetMap, saved only on this device)</small></div>
-        <div class="radio-row"><input id="home-input" placeholder="Type your address in this city" autocomplete="street-address" /><button id="home-find" class="ghost small">Find</button><button id="home-clear" class="ghost small">Clear</button></div>
+        <div class="radio-row"><input id="home-input" placeholder="Type your address in this city" autocomplete="street-address" /><button id="home-find" class="ghost small">Find</button><button id="home-clear" class="ghost small">Clear</button><button id="home-share" class="ghost small" title="Send your home to a friend so they can fly past it">💌 Share with a friend</button></div>
         <div id="home-status"></div>
       </div>
       <button id="photo-btn" class="ghost small" style="margin-top:12px" disabled>📷 PHOTO MODE (O)</button>
